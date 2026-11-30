@@ -2,8 +2,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../hooks/useLanguage';
 import { ExternalLinkIcon } from '../icons';
 
-const youtubeUrl = 'https://youtu.be/91adLUPgtcA';
-const embedUrl = 'https://www.youtube.com/embed/91adLUPgtcA?si=r-BfXCskVmI1AIQL';
+const youtubeUrl = 'https://youtu.be/Vfq2xOvtRPE';
+const embedUrl = 'https://www.youtube.com/embed/Vfq2xOvtRPE?si=XB-KlBRGvx-ojhSI';
 
 export default function ApplicationVideoSection() {
   const { t } = useLanguage();
