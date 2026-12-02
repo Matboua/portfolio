@@ -57,6 +57,8 @@ export const translations = {
   "What are your main technical skills?": { de: "Was sind deine wichtigsten technischen Kenntnisse?", fr: "Quelles sont tes principales compétences techniques ?" },
   "How can I contact you for a project?": { de: "Wie kann ich dich für ein Projekt kontaktieren?", fr: "Comment puis-je te contacter pour un projet ?" },
   "Ask me anything about Oussama...": { de: "Was möchtest du über Oussama wissen?", fr: "Que souhaites-tu savoir sur Oussama ?" },
+  "Ask me!": { de: "Frag mich!", fr: "Demande-moi !" },
+  "Go to Oussama’s chat": { de: "Zum Chat über Oussama", fr: "Accéder au chat sur Oussama" },
   "Ask anything about Oussama...": { de: "Stelle eine Frage zu Oussama …", fr: "Pose une question sur Oussama…" },
   "I'm sorry, I encountered an error. Please try again or contact Oussama directly via email.": { de: "Die Anfrage konnte nicht verarbeitet werden. Versuche es erneut oder kontaktiere Oussama per E-Mail.", fr: "La demande a échoué. Réessaie ou contacte Oussama par e-mail." },
   "Send message": { de: "Nachricht senden", fr: "Envoyer le message" },

@@ -1,18 +1,24 @@
 import { useLanguage } from '../../hooks/useLanguage';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, type RefObject } from 'react';
 import { askPortfolioChat, PortfolioChatError, type ChatMessage as Message } from '../../chatClient';
 import { motion } from 'framer-motion';
 import GradientText from '../ui/GradientText';
 import { ArrowRightIcon } from '../icons';
 
-const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  heroRef: RefObject<HTMLElement | null>;
+  landingRef: RefObject<HTMLDivElement | null>;
+  inputRef: RefObject<HTMLInputElement | null>;
+  inputShellRef: RefObject<HTMLDivElement | null>;
+}
+
+const HeroSection: React.FC<HeroSectionProps> = ({ heroRef, landingRef, inputRef, inputShellRef }) => {
   const { t, language } = useLanguage();
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   // Auto-scroll within chat container only (not the page)
   useEffect(() => {
@@ -74,7 +80,7 @@ const HeroSection: React.FC = () => {
   ];
 
   return (
-    <section id="home" className="relative min-h-screen flex flex-col justify-center overflow-hidden">
+    <section id="home" ref={heroRef} className="relative min-h-screen flex flex-col justify-center overflow-hidden">
       {/* Background effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Gradient orbs */}
@@ -115,13 +121,8 @@ const HeroSection: React.FC = () => {
         <p className="text-center text-[var(--muted)]">{t("Cybersecurity and cloud graduate seeking a system integration apprenticeship in Germany")}</p>
       </motion.div>
 
-      {/* Chat Container - Outside .section for full width control */}
-      <motion.div
-        className="relative z-10 px-4 md:px-8 lg:px-16 pb-16"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.3, ease: 'easeOut' }}
-      >
+      {/* Chat Container */}
+      <div className="relative z-10 px-4 md:px-8 lg:px-16 pb-3">
         <div className="max-w-3xl mx-auto">
           <div
             className="
@@ -132,16 +133,17 @@ const HeroSection: React.FC = () => {
               overflow-hidden
             "
           >
+            <div ref={landingRef} className="robot-landing" aria-hidden="true" />
             {/* Messages Area */}
             <div 
               ref={messagesContainerRef}
-              className="p-6 min-h-[280px] max-h-[350px] overflow-y-auto scrollbar-hide"
+              className="hero-chat-messages px-6 pb-6 max-h-[270px] overflow-y-auto scrollbar-hide"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {messages.length === 0 ? (
                 // Empty state placeholder
-                <div className="flex items-center justify-center h-full min-h-[220px]">
-                  <p className="text-[var(--muted)] text-lg">
+                <div className="flex justify-center">
+                  <p className="text-center text-[var(--muted)] text-lg">
                     {t("Ask me anything about Oussama...")}
                   </p>
                 </div>
@@ -187,8 +189,8 @@ const HeroSection: React.FC = () => {
             </div>
 
             {/* Quick Action Buttons */}
-            <div className="px-6 pb-4">
-              <div className="flex flex-wrap justify-center gap-2">
+            <div className="hero-chat-actions px-6 pb-4">
+              <div className="hero-chat-action-list flex flex-wrap justify-center gap-2">
                 {quickActions.map((action) => (
                   <button
                     key={action.label}
@@ -219,8 +221,11 @@ const HeroSection: React.FC = () => {
             )}
 
             {/* Input Area */}
-            <div className="px-6 pb-6">
-              <div className="relative">
+            <div className="hero-chat-composer px-6 pb-6">
+              <div
+                ref={inputShellRef}
+                className="hero-chat-input flex items-center gap-2 rounded-2xl border border-[var(--card-border)] bg-[var(--background)] p-1.5"
+              >
                 <input
                   ref={inputRef}
                   type="text"
@@ -229,24 +234,26 @@ const HeroSection: React.FC = () => {
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder={t("Ask anything about Oussama...")}
+                  aria-label={t("Ask anything about Oussama...")}
                   disabled={isLoading}
                   className="
-                    w-full px-5 py-4 pr-14
-                    bg-[var(--background)] border border-[var(--card-border)]
+                    min-w-0 flex-1 bg-transparent px-2.5 py-2 sm:px-3.5
                     text-[var(--foreground)] placeholder-[var(--muted)]
-                    rounded-2xl
-                    focus:outline-none focus:border-[var(--foreground)]/30
-                    transition-colors duration-200
+                    focus:outline-none
                     disabled:opacity-50
                   "
                 />
+                <span className="robot-mini" aria-hidden="true">
+                  <span className="robot-artwork">
+                    <img className="robot-sprite" src="/images/robot-turn.webp" alt="" width="1344" height="1120" draggable={false} />
+                  </span>
+                </span>
                 <button
                   onClick={() => sendMessage()}
                   aria-label={t("Send message")}
                   disabled={!inputValue.trim() || isLoading}
                   className="
-                    absolute right-3 top-1/2 -translate-y-1/2
-                    p-2.5 rounded-xl
+                    grid h-11 w-11 shrink-0 place-items-center rounded-xl
                     bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)]
                     text-white
                     hover:opacity-90
@@ -260,11 +267,11 @@ const HeroSection: React.FC = () => {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Scroll indicator */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--muted)]"
+        className="relative flex flex-col items-center gap-2 pb-5 text-[var(--muted)]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5, delay: 1 }}

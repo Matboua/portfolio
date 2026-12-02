@@ -20,7 +20,7 @@ export default function ApplicationVideoSection() {
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: reduceMotion ? 0 : 0.5 }}
         >
-          <h2 id="application-video-title" className="mb-4 text-4xl font-bold md:text-5xl lg:text-6xl">
+          <h2 id="application-video-title" className="mb-4 wrap-anywhere text-[clamp(1.625rem,8vw,2.25rem)] font-bold md:text-5xl lg:text-6xl">
             <span className="gradient-text">{title}</span>
           </h2>
           <p className="mx-auto max-w-xl text-[var(--muted)]">
