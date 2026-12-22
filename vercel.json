@@ -1,5 +1,10 @@
 {
   "routes": [
+    {
+      "src": "/(.*)",
+      "headers": { "X-Robots-Tag": "noindex, nofollow, nosnippet" },
+      "continue": true
+    },
     { "handle": "filesystem" },
     { "src": "/(links|achievements|certificates)/?", "dest": "/index.html" }
   ]
